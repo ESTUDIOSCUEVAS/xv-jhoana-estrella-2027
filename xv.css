@@ -106,14 +106,23 @@ main img{aspect-ratio:941/1672}
 #scrollHint.leaving{pointer-events:none;opacity:0;transition:opacity .26s;animation:none}
 @keyframes inHint{from{opacity:0}to{opacity:1}}
 @keyframes descend{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-/* The dedication and action stay centered together at the end of the scroll. */
-#letter{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:0;isolation:isolate}
-#letter::before{content:"";flex:1 0 28cqw;box-sizing:border-box;border-top:7cqw solid transparent;background:url(./constelacion.svg) center/100% auto no-repeat;pointer-events:none}
-#letter .trim{position:absolute;inset:auto 0 0;margin:0;pointer-events:none}
+/* Frame the dedication with the same watercolor as the hem. */
+#letter{pointer-events:none;display:flex;flex-direction:column;padding:0;isolation:isolate}
+#letter::before{
+ content:"";height:31cqw;pointer-events:none;
+ background:url(./constelacion.svg) center 6cqw/100% auto no-repeat;
+}
+#letter::after{
+ content:"";position:absolute;inset:0 0 auto;height:23cqw;top:3cqw;pointer-events:none;
+ background:url(./cierre.webp) center bottom/100% auto no-repeat;
+ transform:scaleY(-1);
+ mask-image:radial-gradient(ellipse 40% 49% at 0 50%,black 7%,transparent 100%),radial-gradient(ellipse 36% 49% at 100% 50%,black 9%,transparent 100%);
+}
 #letter .mono{margin-bottom:2cqw}
 #letter h1{text-wrap:balance;padding-inline:6%}
 #letter p{margin:3.4cqw auto 5.4cqw;line-height:1.3}
 #letter .amount{font:4.25cqw Georgia,serif;letter-spacing:.19em;line-height:1.4}
 #letter .sign{text-align:center;font:7cqw/1.32 firma,serif;padding:5cqw 0 1cqw}
+#letter > *{pointer-events:auto}
 #letter .choice{margin-top:5cqw}
-#letter::after{content:"";flex:1 0 28cqw}
+#letter .trim{height:23cqw;margin-top:6cqw;pointer-events:none}
