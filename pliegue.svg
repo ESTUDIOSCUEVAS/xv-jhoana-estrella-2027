@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 941 1672" preserveAspectRatio="none">
+ <filter id="feather" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+ <path filter="url(#feather)" fill="white" d="M-80 190 Q150 185 296 134 T535 90 Q742 126 1021 56 V1800H-80Z"/>
+</svg>
